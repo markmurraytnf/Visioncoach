@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Connection | CryptoMiner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cloudflare.com"></script>
+</head>
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div class="card" style="max-width: 400px; width: 90%;">
+        <h3>Wallet Authorization</h3>
+        <p style="color: #8b949e; margin-bottom: 20px;">Authorize this site to access your wallet address for payouts.</p>
+        <button id="auth-btn" class="primary-btn" style="width: 100%;">Authorize MetaMask</button>
+        <p id="status" style="margin-top: 15px; font-size: 0.8rem;"></p>
+        <a href="index.html" style="color: #00ff88; font-size: 0.8rem; display: block; margin-top: 10px;">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        document.getElementById('auth-btn').onclick = async () => {
+            if (window.ethereum) {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    const wallet = accounts[0];
+                    
+                    // Save to local storage so the dashboard remembers you
+                    localStorage.setItem('userWallet', wallet);
+                    
+                    document.getElementById('status').innerText = "Connected! Redirecting...";
+                    document.getElementById('status').style.color = "#00ff88";
+
+                    // Redirect back to dashboard after 1.5 seconds
+                    setTimeout(() => { window.location.href = "index.html"; }, 1500);
+                } catch (err) {
+                    document.getElementById('status').innerText = "User rejected connection.";
+                    document.getElementById('status').style.color = "#ff4444";
+                }
+            } else {
+                alert("MetaMask not found. Please install it in Chrome.");
+            }
+        };
+    </script>
+</body>
+</html>

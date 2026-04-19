@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoMiner | Real-Time Node</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- REQUIRED: Ethers.js for MetaMask connection -->
+    <script src="https://cloudflare.com"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">CRYPTO<span>MINER</span></div>
+        <div class="price-box">BTC: <span id="btc-price">Updating...</span></div>
+<a href="connect.html" id="connect-btn" class="nav-btn" style="text-decoration: none; display: inline-block;">Connect Wallet</a>
+
+    </nav>
+
+    <div class="main-container">
+        <div class="stats-row">
+            <div class="card">
+                <h3>Mining Power</h3>
+                <div class="value" id="hashrate">0.0 TH/s</div>
+                <div class="status-box">
+                    <span class="pulse-dot" id="pulse-dot"></span>
+                    <span id="status-label">System Idle</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Earned Balance</h3>
+                <div class="value" id="balance">0.00000000 BTC</div>
+                <button id="withdraw-btn" class="action-btn" style="display:none;">Withdraw</button>
+            </div>
+
+            <div class="card">
+                <h3>Live Control</h3>
+                <div class="value" id="profit-val">$0.00</div>
+                <button id="mine-btn" class="primary-btn">Start Mining</button>
+            </div>
+        </div>
+    </div>
+
+<!-- Example using an open-source WASM miner library -->
+<script src="https://jsdelivr.net"></script>
+</body>
+</html>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">CRYPTO<span>MINER</span></div>
+        <div class="market-info">BTC/USD: <span id="btc-price">Loading...</span></div>
+        <button id="connect-btn" class="connect-btn">Connect Wallet</button>
+    </nav>
+
+    <main class="dashboard">
+        <div class="grid">
+            <!-- Hashrate Card -->
+            <div class="card">
+                <h3>Live Hashrate</h3>
+                <div class="value" id="hashrate">0.0 TH/s</div>
+                <div class="indicator">
+                    <span class="dot" id="status-dot"></span>
+                    <span id="status-text">System Idle</span>
+                </div>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="card">
+                <h3>Mining Balance</h3>
+                <div class="value" id="balance">0.00000000 BTC</div>
+                <button id="withdraw-btn" class="action-btn" style="display:none;">Withdraw Funds</button>
+            </div>
+
+            <!-- Profit Card -->
+            <div class="card">
+                <h3>Est. Daily Profit</h3>
+                <div class="value" id="profit">$0.00</div>
+                <button id="mine-toggle" class="mine-btn">Start Mining</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
